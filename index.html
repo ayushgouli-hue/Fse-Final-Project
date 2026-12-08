@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepal Bite &amp; Brew // Local &amp; Traveler Food Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <span class="sub-badge">NEPAL LOCAL &amp; TRAVELER GUIDE</span>
+      <!-- Currency Switcher for Foreign Visitors -->
+      <button id="currencyBtn" class="currency-btn" onclick="toggleCurrency()">
+        Currency: NPR (Rs.)
+      </button>
+    </div>
+    <h1>Local Bite &amp; Brew</h1>
+    <p>Real Cafes, Authentic Local Food &amp; Clear Landmark Directions</p>
+    <div class="guide-strip">
+      <strong>Visitor Tip:</strong> Tap any card for Google Maps directions, nearest landmark, spice level &amp; one-click share!
+    </div>
+  </header>
+
+  <!-- Tab Buttons (Like ttk.Notebook) -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab('cafesTab', this)">Best Cafes</button>
+    <button class="tab-btn" onclick="openTab('foodTab', this)">Best Food</button>
+    <button class="tab-btn" onclick="openTab('addTab', this)">+ Add Review</button>
+  </nav>
+
+  <!-- TAB 1: BEST CAFES -->
+  <section id="cafesTab" class="tab-content active">
+    <div class="controls">
+      <input type="text" id="cafeSearch" placeholder="Search cafe or landmark..." onkeyup="renderCafes()" />
+
+      <select id="cafeArea" onchange="renderCafes()">
+        <option value="all">Area: All Cities</option>
+        <option value="Bhaktapur">Bhaktapur</option>
+        <option value="Thimi">Madhyapur Thimi</option>
+        <option value="Lalitpur">Lalitpur (Patan)</option>
+        <option value="Kathmandu">Kathmandu</option>
+      </select>
+
+      <select id="cafeSort" onchange="renderCafes()">
+        <option value="default">Sort: Featured</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="cafeTopOnly" onchange="renderCafes()" /> 4.5★+ Only
+      </label>
+    </div>
+
+    <div id="cafeList" class="card-grid"></div>
+  </section>
+
+  <!-- TAB 2: BEST FOOD -->
+  <section id="foodTab" class="tab-content">
+    <div class="controls">
+      <input type="text" id="foodSearch" placeholder="Search restaurant or dish..." onkeyup="renderFoods()" />
+
+      <select id="foodArea" onchange="renderFoods()">
+        <option value="all">Area: All Cities</option>
+        <option value="Bhaktapur">Bhaktapur</option>
+        <option value="Thimi">Madhyapur Thimi</option>
+        <option value="Lalitpur">Lalitpur (Patan)</option>
+        <option value="Kathmandu">Kathmandu</option>
+      </select>
+
+      <select id="foodSort" onchange="renderFoods()">
+        <option value="default">Sort: Featured</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="foodTopOnly" onchange="renderFoods()" /> 4.5★+ Only
+      </label>
+    </div>
+
+    <div id="foodList" class="card-grid"></div>
+  </section>
+
+  <!-- TAB 3: ADD A REVIEW -->
+  <section id="addTab" class="tab-content">
+    <form id="reviewForm" class="review-form" onsubmit="addNewReview(event)">
+      <h2>Share a Local Spot</h2>
+      <p class="form-hint">Help locals and travelers find great food with clear landmark directions.</p>
+
+      <label>Category:</label>
+      <select id="revCategory" required>
+        <option value="cafe">Cafe</option>
+        <option value="food">Food Spot</option>
+      </select>
+
+      <label>Real Cafe or Restaurant Name:</label>
+      <input type="text" id="revName" placeholder="e.g. Himalayan Java Coffee" required />
+
+      <label>City / Area:</label>
+      <select id="revArea" required>
+        <option value="Bhaktapur">Bhaktapur</option>
+        <option value="Thimi">Madhyapur Thimi</option>
+        <option value="Lalitpur">Lalitpur (Patan)</option>
+        <option value="Kathmandu">Kathmandu</option>
+      </select>
+
+      <label>Walking Direction / Nearest Landmark:</label>
+      <input type="text" id="revLandmark" placeholder="e.g. 2 mins walk east of Nyatapola Temple" required />
+
+      <label>Must-Try Dish / Drink:</label>
+      <input type="text" id="revHighlight" placeholder="e.g. Buff Jhol Momo or Iced Latte" required />
+
+      <div class="two-col">
+        <div>
+          <label>Spice Level:</label>
+          <select id="revSpice">
+            <option value="Mild / No Spice">Mild / No Spice</option>
+            <option value="Medium Spice">Medium Spice</option>
+            <option value="Spicy Local">Spicy Local</option>
+          </select>
+        </div>
+        <div>
+          <label>Payment Accepted:</label>
+          <select id="revPayment">
+            <option value="Cash & QR">Cash &amp; QR</option>
+            <option value="Card, Cash & QR">Card, Cash &amp; QR</option>
+            <option value="Cash Only">Cash Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label>Avg Price (NPR Rs.):</label>
+          <input type="number" id="revPrice" placeholder="e.g. 250" min="10" required />
+        </div>
+        <div>
+          <label>Rating (1 to 5):</label>
+          <input type="number" id="revRating" step="0.1" min="1" max="5" placeholder="e.g. 4.8" required />
+        </div>
+      </div>
+
+      <label>Review Notes:</label>
+      <textarea id="revComment" rows="3" placeholder="Mention taste, seating, Wi-Fi, or hygiene..." required></textarea>
+
+      <button type="submit" class="submit-btn">Post Review</button>
+    </form>
+  </section>
+
+  <!-- POP-UP MODAL FOR DIRECTIONS & COPY-TO-SHARE -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="close-modal" onclick="forceCloseModal()">✕</button>
+      <span id="modalTag" class="vibe-tag">SPOTLIGHT</span>
+      <h2 id="modalTitle">Place Name</h2>
+      <div id="modalStars" class="glowing-stars modal-stars"></div>
+      <p id="modalPrice" class="price-tag"></p>
+
+      <div class="modal-info-box">
+        <p><strong>Area:</strong> <span id="modalArea"></span></p>
+        <p><strong>Landmark Direction:</strong> <span id="modalLandmark"></span></p>
+        <p><strong>Must Try:</strong> <span id="modalHighlight"></span></p>
+        <p><strong>Spice / Taste:</strong> <span id="modalSpice"></span></p>
+        <p><strong>Payment:</strong> <span id="modalPayment"></span></p>
+      </div>
+
+      <p id="modalComment" class="modal-desc"></p>
+
+      <!-- Action Buttons: Google Maps + Copy Share Card -->
+      <div class="modal-actions">
+        <a id="modalMapLink" href="#" target="_blank" class="action-btn map-btn">
+          Get Directions on Google Maps ↗
+        </a>
+        <button id="copyShareBtn" class="action-btn share-btn" onclick="copyShareText()">
+          Copy Spot Card to Share
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification when Copied -->
+  <div id="toast" class="toast">Copied! Ready to paste &amp; share with friends.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
